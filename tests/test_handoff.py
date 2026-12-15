@@ -156,6 +156,8 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(diagnostic_category('Access denied C:/private synthetic-secret'), 'permission_denied')
         self.assertEqual(diagnostic_category('HTTP 401 bearer synthetic-secret'), 'authentication_failed')
         self.assertEqual(diagnostic_category('Exceeded skills context budget'), 'skills_budget')
+        self.assertEqual(diagnostic_category('Error: unknown configuration field `tools.view_image` for -c/--config'),
+                         'unknown_config_field')
 
     def test_runner_template_is_valid_and_keeps_paths_out_of_source(self):
         text = RUNNER.format(home=repr('synthetic-home'), root=repr('synthetic-root'))

@@ -81,8 +81,13 @@ class ModelConfigTests(unittest.TestCase):
             self.assertIn(["--disable", feature], [self.args[i:i + 2] for i in range(len(self.args) - 1)])
         self.assertFalse(any(c.startswith("service_tier=") for c in self.overrides()))
         self.assertIn("features.goals=false", self.overrides())
-        self.assertIn("features.view_image=false", self.overrides())
-        self.assertIn("tools.view_image=false", self.overrides())
+
+    def test_image_tool_disabled_without_obsolete_cli_field(self):
+        for config in (app.DEFAULTS, self.config):
+            with self.subTest(provider=config.get("provider", "official")):
+                self.run_model(config)
+                self.assertIn("features.view_image=false", self.overrides())
+                self.assertNotIn("tools.view_image=false", self.overrides())
 
     def test_configure_switch_preserves_each_provider_settings_and_unknown_fields(self):
         app.atomic_json(self.root / "config.json", {"future": 42})

@@ -54,6 +54,8 @@ codex plugin add mogoo-codex-title@mogoo-codex-title
 
 ### 后续更新
 
+从 0.4.5 起，市场和插件包都从 GitHub 的 `MogooStudio/oil-codex-title` 仓库 `main` 分支获取。安装完成后，Codex 从自己的插件缓存运行 Hook，不依赖本地开发目录。
+
 ```sh
 codex plugin marketplace upgrade mogoo-codex-title
 codex plugin add mogoo-codex-title@mogoo-codex-title

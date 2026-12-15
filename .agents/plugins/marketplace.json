@@ -7,8 +7,9 @@
     {
       "name": "mogoo-codex-title",
       "source": {
-        "source": "local",
-        "path": "./"
+        "source": "url",
+        "url": "https://github.com/MogooStudio/oil-codex-title.git",
+        "ref": "main"
       },
       "policy": {
         "installation": "AVAILABLE",

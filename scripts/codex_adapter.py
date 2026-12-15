@@ -26,7 +26,8 @@ class BackendError(RuntimeError):
 def diagnostic_category(value):
     # 仅输出固定类别，不把模型 stderr、路径、认证头或提示词写入日志。
     text = str(value or '').casefold()
-    groups = [('permission_denied', ('access denied', 'permission denied', 'wsaeacces')),
+    groups = [('unknown_config_field', ('unknown configuration field',)),
+              ('permission_denied', ('access denied', 'permission denied', 'wsaeacces')),
               ('authentication_failed', ('unauthorized', '401', 'authentication failed')),
               ('forbidden', ('forbidden', '403')),
               ('skills_budget', ('skills context budget',)),
@@ -334,7 +335,7 @@ def generate_json(binary, config, context, policy, output_schema, *, before_mode
             "-m", config["model"], "-c", 'model_reasoning_effort="low"',
             "-c", "project_doc_max_bytes=0",
             "-c", "agents.enabled=false", "-c", 'web_search="disabled"',
-            "-c", "features.goals=false", "-c", "features.view_image=false", "-c", "tools.view_image=false",
+            "-c", "features.goals=false", "-c", "features.view_image=false",
             "-c", "apps._default.enabled=false",
             "-c", "model_instructions_file=" + json.dumps(str(policy)),
             "--output-schema", str(schema), "--output-last-message", str(output),

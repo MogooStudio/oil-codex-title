@@ -25,17 +25,19 @@ class PluginIdentityTests(unittest.TestCase):
         self.assertIn(NAME, manifest["interface"]["defaultPrompt"])
         self.assertEqual(marketplace["name"], NAME)
         self.assertEqual([item["name"] for item in marketplace["plugins"]], [NAME])
-        package = ROOT / marketplace["plugins"][0]["source"]["path"]
-        self.assertEqual(package.resolve(), ROOT)
-        skill_dir = package / manifest["skills"] / NAME
+        self.assertEqual(manifest["repository"], "https://github.com/MogooStudio/oil-codex-title")
+        self.assertEqual(marketplace["plugins"][0]["source"], {
+            "source": "url", "url": manifest["repository"] + ".git", "ref": "main",
+        })
+        skill_dir = ROOT / manifest["skills"] / NAME
         skill = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("\nname: " + NAME + "\n", skill)
         self.assertIn("mogoo_codex_title.py", (skill_dir / "scripts/run.py").read_text(encoding="utf-8"))
-        hooks = json.loads((package / "hooks/hooks.json").read_text(encoding="utf-8"))
+        hooks = json.loads((ROOT / "hooks/hooks.json").read_text(encoding="utf-8"))
         command = hooks["hooks"]["Stop"][0]["hooks"][0]
         for field in ("command", "commandWindows"):
             self.assertIn("/scripts/mogoo_codex_title.py", command[field])
-        self.assertTrue((package / "scripts/mogoo_codex_title.py").is_file())
+        self.assertTrue((ROOT / "scripts/mogoo_codex_title.py").is_file())
 
     def test_install_instructions_match_identity_and_keep_real_repository_links(self):
         for filename in ("README.md", "docs/使用与边界.md"):

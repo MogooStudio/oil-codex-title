@@ -90,8 +90,12 @@ class RelayCLITests(unittest.TestCase):
                 self.assertEqual(request["body"]["model"], "relay-test-model")
                 self.assertNotIn("service_tier", request["body"])
                 # 部分 CLI 始终提供只在 Plan 模式可用的输入工具；命名运行于默认模式。
-                self.assertLessEqual({tool.get("name") for tool in request["body"].get("tools", [])},
-                                     {"request_user_input"})
+                for tool in request["body"].get("tools", []):
+                    if tool.get("type") == "namespace":
+                        self.assertEqual(tool["name"], "message_user")
+                        self.assertEqual([item["name"] for item in tool["tools"]], ["request_user_input"])
+                    else:
+                        self.assertEqual(tool.get("name"), "request_user_input")
                 self.assertEqual(request["body"]["text"]["format"]["type"], "json_schema")
         finally:
             server.shutdown()

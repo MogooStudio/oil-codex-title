@@ -37,3 +37,10 @@ jobs:
       - name: Windows 原生 CLI 连接检查（不调用模型）
         if: runner.os == 'Windows' && matrix.python == '3.13'
         run: python scripts/mogoo_codex_title.py doctor
+      - name: 用真实 CLI 验证命名和归档参数（仅连接回环测试服务）
+        if: runner.os == 'Windows' && matrix.python == '3.13'
+        shell: pwsh
+        run: |
+          $env:OIL_CODEX_TITLE_TEST_CODEX = python -c "import sys; sys.path.insert(0, 'scripts'); from codex_adapter import find_codex; print(find_codex())"
+          if ($LASTEXITCODE -ne 0 -or !$env:OIL_CODEX_TITLE_TEST_CODEX) { throw "Codex CLI unavailable" }
+          python -m unittest discover -s tests -p test_relay_cli.py -v
